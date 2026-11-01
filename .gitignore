@@ -1,3 +1,15 @@
-raw/
+#Data
+data/
 outputs/
+*.tif
+*.tiff
 
+#Models and logs
+checkpoints/
+
+
+# Python/Jupyter
+__pychache__/
+.ipynb_checkpoints/
+*.pyc
+.env
