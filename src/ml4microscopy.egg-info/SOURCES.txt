@@ -1,0 +1,13 @@
+pyproject.toml
+src/ml4microscopy/__init__.py
+src/ml4microscopy/config.py
+src/ml4microscopy/io.py
+src/ml4microscopy/utils.py
+src/ml4microscopy.egg-info/PKG-INFO
+src/ml4microscopy.egg-info/SOURCES.txt
+src/ml4microscopy.egg-info/dependency_links.txt
+src/ml4microscopy.egg-info/requires.txt
+src/ml4microscopy.egg-info/top_level.txt
+src/scripts/create_patch.py
+src/scripts/run_zeroshot_2D.py
+src/scripts/segmentation_2D.py

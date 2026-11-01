@@ -13,3 +13,5 @@ __pychache__/
 .ipynb_checkpoints/
 *.pyc
 .env
+.DS_Store
+.ipynb_checkpoints/
