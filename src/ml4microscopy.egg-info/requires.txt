@@ -1,3 +1,5 @@
 numpy
 tifffile
 python-dotenv
+cellpose
+pandas

@@ -5,3 +5,5 @@ Requires-Python: >=3.11
 Requires-Dist: numpy
 Requires-Dist: tifffile
 Requires-Dist: python-dotenv
+Requires-Dist: cellpose
+Requires-Dist: pandas

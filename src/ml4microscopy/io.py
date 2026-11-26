@@ -32,15 +32,6 @@ def get_section_paths(dir_path: str | Path,
     return path_list
 
 
-# def load_section(file_path: str | Path,
-#                  channel: str,
-#                  objective: str,
-#                  z_plane: int) -> np.ndarray:
-#     """Loads a single Z plane from the data root and returns them as a"""
-
-#     arr = tifffile.imread(file_path)
-    
-#     return np.ascontiguousarray(arr)
 
 
 def iter_sections(section_paths: list[Path]) -> Iterator[np.ndarray]:
@@ -102,3 +93,14 @@ def save_stack_as_tif(section_iterator: Iterator[np.ndarray],
         print(tif.pages[0].is_tiled, tif.pages[0].tile)
     
     return out_path
+
+
+def main():
+    dir_path = DATA_ROOT / "raw"
+    paths = get_section_paths(dir_path, "NeuN", "12xObj", 0, 156)
+    print(stack_info(paths, 0, 156))
+
+
+
+if __name__ == "__main__":
+    main()

@@ -15,3 +15,7 @@ __pychache__/
 .env
 .DS_Store
 .ipynb_checkpoints/
+
+# Packages
+ml4microscopy.eeg-info
+
