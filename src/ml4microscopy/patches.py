@@ -39,7 +39,6 @@ def get_voxel_dims():
 
 def create_patch(row: pd.Series) -> np.ndarray:
     """Lazily loads the full tissue volume and crops the desired subsection, then returns it as a numpy array"""
-    print(row)
     
     centre = row[["centre_z_um", "centre_y_um", "centre_x_um"]].to_numpy(dtype=float)
     size = row[["size_z_um", "size_y_um", "size_x_um"]].to_numpy(dtype=float)
@@ -50,8 +49,8 @@ def create_patch(row: pd.Series) -> np.ndarray:
     ref_vol = row["volume"]
     vol_path = DATA_ROOT / "volumes" / data_meta["volumes"][ref_vol]["path"]
 
-    c_px = np.floor(centre / voxel_size_um).astype(int)
-    s_px = np.floor(size /  voxel_size_um).astype(int)
+    c_px = centre / voxel_size_um 
+    s_px = np.maximum(1, np.round(size / voxel_size_um)).astype(int) # never fewer than 1 voxel
     
     volume = tifffile.imread(vol_path, aszarr=True)
     z_arr = zarr.open(volume, mode="r")
@@ -106,7 +105,7 @@ def generate_manifest(patch_set_path):
 
 
 def main():
-    patch_set_path = DATA_ROOT / "patch_sets/cellpose_patches_v2"
+    patch_set_path = DATA_ROOT / "patch_sets/2D_patches12x_z90-114_5um"
     manifest = generate_manifest(patch_set_path)
 
 
